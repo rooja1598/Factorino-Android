@@ -38,8 +38,7 @@ public class MainActivity extends Activity {
         Button st=button("▣  مدیریت فروشگاه‌ها");card(st);st.setOnClickListener(v->storesDialog());
         TextView foot=text("اطلاعات فاکتورها روی همین دستگاه ذخیره می‌شود.",12,Color.GRAY);card(foot);
     }
-    TextView stat(String title,String value){LinearLayout l=column();TextView a=text(title,12,Color.GRAY),b=text(value,17,purple);b.setTypeface(null,Typeface.BOLD);l.addView(a);l.addView(b);return wrap(l);}
-    TextView wrap(View v){TextView t=new TextView(this);t.setVisibility(View.GONE);return t;}
+    LinearLayout stat(String title,String value){LinearLayout l=column();TextView a=text(title,12,Color.GRAY),b=text(value,17,purple);b.setTypeface(null,Typeface.BOLD);l.addView(a);l.addView(b);return l;}
     void invoice(){editing=-1;rows=1;base("صدور فاکتور فروش");LinearLayout f=column();label(f,"فروشگاه");store=new Spinner(this);ArrayAdapter<String> ad=new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,stores);store.setAdapter(ad);f.addView(store);
         label(f,"نام مشتری");customer=field("نام و نام خانوادگی","",android.text.InputType.TYPE_CLASS_TEXT);f.addView(customer);
         label(f,"شماره تماس");phone=field("شماره همراه","",android.text.InputType.TYPE_CLASS_PHONE);f.addView(phone);
