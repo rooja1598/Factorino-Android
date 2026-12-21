@@ -1,7 +1,7 @@
-name: Build Android APK
+name: Build Factorino Android APK
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
   workflow_dispatch:
 permissions:
   contents: read
