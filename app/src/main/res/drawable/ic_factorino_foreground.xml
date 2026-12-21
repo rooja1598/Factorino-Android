@@ -4,9 +4,9 @@
     android:viewportWidth="108" android:viewportHeight="108">
     <path android:fillColor="#FFFFFF" android:pathData="M0,0h108v108h-108z"/>
     <!-- centered purple calculator with generous adaptive-icon safe margins -->
-    <path android:fillColor="#542078" android:pathData="M35,24Q35,19 40,19H68Q73,19 73,24V84Q73,89 68,89H40Q35,89 35,84Z"/>
-    <path android:fillColor="#F8F3FC" android:pathData="M42,27H66Q68,27 68,29V42H40V29Q40,27 42,27Z"/>
-    <path android:fillColor="#B58BD1" android:pathData="M44,31H64V38H44Z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M41,49h8v8h-8zM50,49h8v8h-8zM59,49h8v8h-8zM41,60h8v8h-8zM50,60h8v8h-8zM59,60h8v8h-8zM41,71h8v8h-8zM50,71h8v8h-8z"/>
-    <path android:fillColor="#D8C1E8" android:pathData="M59,71h8v8h-8z"/>
+    <path android:fillColor="#542078" android:pathData="M39,31Q39,28 42,28H66Q69,28 69,31V77Q69,80 66,80H42Q39,80 39,77Z"/>
+    <path android:fillColor="#F8F3FC" android:pathData="M44,34H64Q66,34 66,36V46H42V36Q42,34 44,34Z"/>
+    <path android:fillColor="#B58BD1" android:pathData="M46,37H62V43H46Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M43,51h7v7h-7zM51,51h7v7h-7zM59,51h7v7h-7zM43,60h7v7h-7zM51,60h7v7h-7zM59,60h7v7h-7zM43,69h7v7h-7zM51,69h7v7h-7z"/>
+    <path android:fillColor="#D8C1E8" android:pathData="M59,69h7v7h-7z"/>
 </vector>
