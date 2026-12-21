@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
  CheckBox stampEnabled; ImageView stampPreview; TextView subtotalView,totalView,balanceView; ArrayList<ItemRow> rows=new ArrayList<>(); long editing=-1,pendingStoreStampId=-1,lastSavedInvoiceId=-1; boolean printAfterExport=false;
  ArrayList<String> storeNames=new ArrayList<>(); ArrayList<Long> storeIds=new ArrayList<>();
  class ItemRow { EditText title,code,qty,price; LinearLayout wrap; Button addBelow; TextView rowNo,amount; }
- @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setStatusBarColor(darkPurple);getWindow().setNavigationBarColor(Color.WHITE);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);db=new DB(this);home();}
+ @Override public void onCreate(Bundle b){super.onCreate(b);androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(),true);getWindow().setStatusBarColor(darkPurple);getWindow().setNavigationBarColor(Color.WHITE);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);db=new DB(this);home();}
  GradientDrawable shape(int color,int stroke){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(18));if(stroke!=0)d.setStroke(dp(1),stroke);return d;}
  LinearLayout col(){LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);return l;}
  LinearLayout row(){LinearLayout l=new LinearLayout(this);l.setOrientation(0);l.setGravity(Gravity.CENTER_VERTICAL);l.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);return l;}
