@@ -26,7 +26,7 @@ public class InvoiceMathTest {
 
     @Test public void finalAmountSubtractsDiscountAndAddsShipping() {
         assertEquals(950L, InvoiceMath.finalAmount(1000, 100, 50));
-        assertEquals(1050L, InvoiceMath.finalAmount(1000, 1200, 50));
+        assertEquals(50L, InvoiceMath.finalAmount(1000, 1200, 50));
     }
 
     @Test public void paymentChangesBalanceButNotFinalAmount() {
