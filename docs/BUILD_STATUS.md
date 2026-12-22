@@ -1,3 +1,30 @@
-# Build status
+# Build status — Factorino v2
 
-The Android build workflow is configured in `.github/workflows/android.yml`. A successful APK build is not yet confirmed. This document is a trigger commit to run the workflow on `main`.
+## Current target
+- Branch: `factorino-v2`
+- Android versionName: `0.2.0`
+- Android versionCode: `3`
+- Scope: first implementation slice for schema v11 and invoice calculation contracts.
+
+## Implemented in this branch
+- Added `DatabaseV11Migration`, an additive/idempotent schema migration helper.
+- Wired schema migration into the existing SQLiteOpenHelper for both fresh databases and upgrades.
+- Bumped the SQLite user version from 10 to 11.
+- Added store/customer/product references and row-discount snapshot columns.
+- Added settings, media metadata, numbering, migration ledger and audit tables.
+- Backfilled legacy invoice store/customer references where matching records exist.
+- Backfilled row subtotal/discount/total snapshots from legacy quantity, price and percentage discount.
+- Kept legacy invoice tax column and historical values intact; removal from new invoice UI/business flow remains pending.
+- Added calculation support for NONE, PERCENT and AMOUNT line discount modes and unit tests.
+
+## Build and device status
+- GitHub Actions workflow is configured to run on pushes to all branches.
+- A workflow run for the latest commit has not been returned by the available run lookup; build success is therefore **not confirmed**.
+- No APK artifact has been verified or downloaded.
+- No installation or physical-device test has been performed.
+
+## Next checks
+1. Confirm GitHub Actions run and inspect test/build logs.
+2. Run migration tests against copies of schema-v10 databases with representative records.
+3. Verify that invoice/store/customer links and historical totals are preserved.
+4. Only then proceed to removing tax from the new invoice flow and correcting the invoice table layout.
