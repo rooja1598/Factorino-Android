@@ -18,6 +18,8 @@
 
 ## Known remaining work
 - Remove tax from the new invoice UI and new invoice calculations without rewriting historical invoice totals.
-- Implement and connect the row-discount selector and amount/percent entry UI.
-- Update the invoice table to the approved RTL column order: product code, product name, quantity, unit price, total price, discount.
+- Connected per-row discount selector with NONE, PERCENT and AMOUNT modes; validation prevents row discount exceeding its subtotal.
+- Updated the on-screen invoice table to the approved RTL order: product code, product name, quantity, unit price, total price, discount.
+- Updated invoice persistence, edit loading, preview and PDF row calculations to use explicit discount mode/value snapshots.
+- PDF table now includes all six approved columns.
 - Complete migration validation, then continue separating database and feature logic from MainActivity.
