@@ -18,6 +18,7 @@
 - Added calculation support for NONE, PERCENT and AMOUNT line discount modes and unit tests.
 - Connected row-level discount mode/value entry to invoice save and edit flows.
 - Updated invoice table, preview and PDF to show the approved six-column order and calculate fixed-amount discounts.
+- PDF export preserves the previously saved invoice total, avoiding unintended changes to historical totals.
 
 ## Build and device status
 - GitHub Actions workflow is configured to run on pushes to all branches.
