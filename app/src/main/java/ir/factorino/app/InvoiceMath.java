@@ -35,14 +35,16 @@ public final class InvoiceMath {
                     .replace("٪", "").replace("%", "")
                     .replace(",", ".");
             if (value.isEmpty() || value.equals(".") || value.equals("-")) return 0.0;
-            return Double.parseDouble(value);
+            double parsed = Double.parseDouble(value);
+            return Double.isNaN(parsed) || Double.isInfinite(parsed) ? 0.0 : parsed;
         } catch (RuntimeException ignored) {
             return 0.0;
         }
     }
 
     public static long rowAmount(long quantity, long unitPrice, double discountPercent) {
-        double percent = Math.max(0.0, Math.min(100.0, discountPercent));
+        double safePercent = Double.isNaN(discountPercent) || Double.isInfinite(discountPercent) ? 0.0 : discountPercent;
+        double percent = Math.max(0.0, Math.min(100.0, safePercent));
         return Math.round((double) Math.max(0L, quantity)
                 * (double) Math.max(0L, unitPrice) * (100.0 - percent) / 100.0);
     }
