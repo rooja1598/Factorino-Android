@@ -16,6 +16,8 @@
 - Backfilled row subtotal/discount/total snapshots from legacy quantity, price and percentage discount.
 - Kept legacy invoice tax column and historical values intact; removal from new invoice UI/business flow remains pending.
 - Added calculation support for NONE, PERCENT and AMOUNT line discount modes and unit tests.
+- Connected row-level discount mode/value entry to invoice save and edit flows.
+- Updated invoice table, preview and PDF to show the approved six-column order and calculate fixed-amount discounts.
 
 ## Build and device status
 - GitHub Actions workflow is configured to run on pushes to all branches.
