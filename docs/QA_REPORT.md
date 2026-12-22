@@ -21,5 +21,6 @@
 - Connected per-row discount selector with NONE, PERCENT and AMOUNT modes; validation prevents row discount exceeding its subtotal.
 - Updated the on-screen invoice table to the approved RTL order: product code, product name, quantity, unit price, total price, discount.
 - Updated invoice persistence, edit loading, preview and PDF row calculations to use explicit discount mode/value snapshots.
+- PDF export now keeps the saved invoice total instead of recalculating and overwriting historical totals.
 - PDF table now includes all six approved columns.
 - Complete migration validation, then continue separating database and feature logic from MainActivity.
