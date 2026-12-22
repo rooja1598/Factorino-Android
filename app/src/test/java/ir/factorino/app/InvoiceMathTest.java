@@ -14,6 +14,11 @@ public class InvoiceMathTest {
         assertEquals(7.5, InvoiceMath.parsePercent("٧,٥%"), 0.0001);
     }
 
+    @Test public void rejectsNonFiniteDiscountInput() {
+        assertEquals(0.0, InvoiceMath.parsePercent("NaN"), 0.0001);
+        assertEquals(200L, InvoiceMath.rowAmount(2, 100, Double.NaN));
+    }
+
     @Test public void calculatesDiscountedRow() {
         assertEquals(180L, InvoiceMath.rowAmount(2, 100, 10));
         assertEquals(0L, InvoiceMath.rowAmount(2, 100, 100));
