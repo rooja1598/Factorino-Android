@@ -167,7 +167,6 @@ public class MainActivity extends Activity {
     }else{drawRtl(cv,"ادامه ردیف‌ها در صفحه بعد",240,y+8,300,9,Color.BLACK);}
     pdf.finishPage(page);
   }
-  pdf.setDocumentMetadata(null,null,"فاکتورینو");
   try{File dir=new File(getCacheDir(),"invoices");if(!dir.exists()&&!dir.mkdirs())throw new IOException("پوشه خروجی ساخته نشد");File out=new File(dir,"factorino-invoice-"+id+".pdf");FileOutputStream stream=new FileOutputStream(out);pdf.writeTo(stream);stream.close();if(printAfterExport){printAfterExport=false;openPdfViewer(out);}else{Intent share=new Intent(Intent.ACTION_SEND);share.setType("application/pdf");share.putExtra(Intent.EXTRA_STREAM,FileProvider.getUriForFile(this,getPackageName()+".provider",out));share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivity(Intent.createChooser(share,"اشتراک‌گذاری فاکتور PDF"));}}catch(Exception e){toast("ساخت PDF ناموفق بود: "+e.getMessage());}finally{pdf.close();}
  }
  long cStoredInvoiceTotal(long id){Cursor c=db.getReadableDatabase().rawQuery("SELECT total FROM invoices WHERE id=?",new String[]{""+id});long value=0;if(c.moveToFirst())value=c.getLong(0);c.close();return value;}
