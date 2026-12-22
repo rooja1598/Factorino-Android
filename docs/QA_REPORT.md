@@ -1,30 +1,22 @@
-# Factorino Android — کنترل کیفیت نسخه بازطراحی رابط فاکتور
+# Factorino v2 — QA status
 
-## موارد پیاده‌سازی‌شده
-- رابط بومی اندروید با هدر بنفش برند، نوار ناوبری پنج‌گزینه‌ای و نوار انتخاب فروشگاه.
-- کارت شماره فاکتور، تاریخ شمسی قابل انتخاب، مشتری و شماره تماس.
-- جدول افقی قابل پیمایش با ستون شرح، کد کالا، تعداد، قیمت واحد، مبلغ و عملیات.
-- کنترل تعداد با دکمه‌های مثبت و منفی و افزودن ردیف زیر هر ردیف.
-- محاسبه تخفیف، مالیات درصدی پیش‌فرض ۱۰٪، هزینه ارسال، مبلغ پرداختی و مانده.
-- نمایش مهر فروشگاه و کنترل تعداد مهر.
-- PDF، اشتراک‌گذاری، نمایش PDF برای چاپ، پیش‌نمایش، گزارش، بانک کالا و مدیریت فروشگاه.
-- نگهداری تاریخ شمسی و کد کالا در SQLite و پشتیبان‌گیری/بازیابی.
-- آیکون لانچر اختصاصی و مقیاس‌پذیر Factorino.
-- تنظیم پنجره برای جلوگیری از پوشاندن ورودی‌ها توسط صفحه‌کلید.
+## Implemented, not yet runtime-verified
+- Added unit-test cases for row discounts: NONE, PERCENT and AMOUNT.
+- Added safe clamping for negative quantity/price and discount values outside valid bounds.
+- Added additive SQLite schema v11 migration helper and wired it into the existing database helper.
+- Added migration columns for store/customer/product relations and row calculation snapshots.
+- Added indexes and supporting settings/media/sequence/audit/migration tables.
+- Legacy tax data is intentionally retained for historical records.
 
-## کنترل خودکار
-- ساخت Debug APK با Gradle در GitHub Actions.
-- پردازش AndroidManifest و منابع آیکون در مرحله ساخت.
-- نتیجه اجرای هر commit در تب Actions مخزن قابل مشاهده است.
+## Required verification
+- GitHub Actions build and unit-test result: pending confirmation.
+- Migration from a real schema-v10 database copy: not yet executed.
+- Fresh-install schema creation: not yet executed on Android runtime.
+- Physical-device installation and UI testing: not performed.
+- PDF, printing, stamp, backup and restore regression: not performed.
 
-## مواردی که هنوز نیازمند آزمایش واقعی هستند
-این مخزن از طریق GitHub Actions کامپایل می‌شود، اما محیط فعلی به گوشی فیزیکی کاربر متصل نیست. بنابراین موارد زیر را نباید تست‌شده تلقی کرد تا روی دستگاه بررسی شوند:
-- نصب و بازشدن برنامه روی دستگاه واقعی.
-- چیدمان دقیق در چند تراکم و اندازه نمایشگر.
-- عملکرد واقعی باز/بسته شدن صفحه‌کلید و پیمایش فرم.
-- انتخاب مهر واقعی، خروجی PDF فارسی و چاپ از برنامه PDF گوشی.
-- چرخه کامل پشتیبان‌گیری و بازیابی روی داده‌های واقعی.
-- مهاجرت پایگاه داده روی نصب قبلی حاوی فاکتورهای واقعی.
-
-## یادداشت
-موفقیت کامپایل به‌تنهایی تضمین‌کننده نبود خطای زمان اجرا یا کامل بودن همه تست‌های پذیرش نیست. برای انتشار عمومی باید تست دستگاهی و بررسی امنیت/پایداری جداگانه انجام شود.
+## Known remaining work
+- Remove tax from the new invoice UI and new invoice calculations without rewriting historical invoice totals.
+- Implement and connect the row-discount selector and amount/percent entry UI.
+- Update the invoice table to the approved RTL column order: product code, product name, quantity, unit price, total price, discount.
+- Complete migration validation, then continue separating database and feature logic from MainActivity.
