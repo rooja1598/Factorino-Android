@@ -29,12 +29,22 @@ public final class DatabaseV11Migration {
                 "WHEN COALESCE(discount_percent, 0) > 0 THEN 'PERCENT' ELSE 'NONE' END " +
                 "WHERE discount_amount = 0 AND line_subtotal = 0 AND line_total = 0");
 
+        // Preserve the legacy row economics as explicit v11 snapshots.
+        db.execSQL("UPDATE invoice_items SET line_subtotal = " +
+                "MAX(0, COALESCE(qty, 0)) * MAX(0, COALESCE(price, 0)) " +
+                "WHERE line_subtotal = 0");
+        db.execSQL("UPDATE invoice_items SET discount_amount = CAST(ROUND(" +
+                "line_subtotal * MIN(100.0, MAX(0.0, COALESCE(discount_percent, 0))) / 100.0) AS INTEGER) " +
+                "WHERE discount_amount = 0 AND line_subtotal > 0");
+        db.execSQL("UPDATE invoice_items SET line_total = MAX(0, line_subtotal - discount_amount) " +
+                "WHERE line_total = 0 AND line_subtotal > 0");
+
         // Ensure every legacy invoice store label has a store row before resolving IDs.
         db.execSQL("INSERT OR IGNORE INTO stores(name) " +
                 "SELECT DISTINCT TRIM(store) FROM invoices " +
                 "WHERE store IS NOT NULL AND TRIM(store) <> ''");
         db.execSQL("UPDATE invoices SET store_id = (" +
-                "SELECT s.id FROM stores s WHERE s.name = invoices.store LIMIT 1) " +
+                "SELECT s.id FROM stores s WHERE s.name = TRIM(invoices.store) LIMIT 1) " +
                 "WHERE store_id IS NULL AND store IS NOT NULL");
         db.execSQL("UPDATE invoices SET customer_id = (" +
                 "SELECT c.id FROM customers c WHERE c.name = invoices.customer " +
