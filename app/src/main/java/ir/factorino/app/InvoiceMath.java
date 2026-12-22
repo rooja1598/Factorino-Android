@@ -78,8 +78,10 @@ public final class InvoiceMath {
     public static long rowAmount(long quantity, long unitPrice, double discountPercent) {
         double safePercent = Double.isNaN(discountPercent) || Double.isInfinite(discountPercent)
                 ? 0.0 : discountPercent;
-        long percent = Math.round(Math.max(0.0, Math.min(100.0, safePercent)));
-        return calculateRow(quantity, unitPrice, DiscountType.PERCENT, percent).total;
+        double percent = Math.max(0.0, Math.min(100.0, safePercent));
+        long subtotal = multiplySaturated(Math.max(0L, quantity), Math.max(0L, unitPrice));
+        long discount = Math.round((double) subtotal * percent / 100.0);
+        return subtotal - Math.min(subtotal, Math.max(0L, discount));
     }
 
     public static long finalAmount(long subtotal, long discount, long shipping) {
