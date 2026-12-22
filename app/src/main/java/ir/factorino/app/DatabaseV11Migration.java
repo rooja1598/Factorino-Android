@@ -57,7 +57,8 @@ public final class DatabaseV11Migration {
         db.execSQL("CREATE INDEX IF NOT EXISTS idx_customers_store_phone ON customers(store_id, phone)");
 
         db.execSQL("CREATE TABLE IF NOT EXISTS store_settings (" +
-                "store_id INTEGER PRIMARY KEY, setting_key TEXT NOT NULL, setting_value TEXT, " +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, " +
+                "setting_key TEXT NOT NULL, setting_value TEXT, " +
                 "UNIQUE(store_id, setting_key))");
         db.execSQL("CREATE TABLE IF NOT EXISTS app_settings (" +
                 "setting_key TEXT PRIMARY KEY, setting_value TEXT)");
