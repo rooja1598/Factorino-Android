@@ -24,3 +24,12 @@
 - PDF export now keeps the saved invoice total instead of recalculating and overwriting historical totals.
 - PDF table now includes all six approved columns.
 - Complete migration validation, then continue separating database and feature logic from MainActivity.
+
+
+## Backup/restore hardening — source review
+- Restore now validates the backup app marker, supported version range (v1–v2), and presence/type of all required arrays before beginning any destructive database transaction.
+- Restore clears all datasets represented by the backup, including customers and units, and clears store-scoped settings/media/sequence rows to avoid stale data surviving a replacement restore.
+- After importing, invoice-to-store/customer and item-to-product references are reconstructed from the restored records.
+- Customer upsert during invoice save no longer uses `CONFLICT_REPLACE`, avoiding deletion/recreation of an existing customer row.
+- Source changes are committed, but this is a source-level review only. No Android build, real database migration, backup round-trip, or device test is claimed.
+- Latest code commits: `aa0ff6f74822034e598c25b4ee644361cc3bf18a`, `2814288a086a5ebbd0eeb3d15f77c86ff0db6d43`, `0f61ec5e5d0079f54239ba1f96d508d0e0ff9507`, `4476da7127b49ad1ef9a8b6bfeb16bf8564a5460`.
