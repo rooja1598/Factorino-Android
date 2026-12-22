@@ -37,3 +37,10 @@
 - GitHub Actions run 139 reached Java compilation and failed on an extra closing brace before `DatabaseV11Migration.apply(d)` in the SQLite upgrade method.
 - The misplaced brace was removed in commit `374275d530c70a1791fb8ef10f0f23bdb51e5ae9`.
 - A new successful build has not yet been observed; APK remains unverified.
+
+
+## آخرین اصلاح — نسخه پشتیبان v2
+- فایل پشتیبان اکنون با `version: 2` صادر می‌شود و اطلاعات تخفیف هر ردیف را کامل نگه می‌دارد: نوع تخفیف (NONE/PERCENT/AMOUNT)، مقدار، مبلغ محاسبه‌شده، جمع قبل از تخفیف و جمع بعد از تخفیف.
+- بازیابی نسخه v2 این فیلدها را برمی‌گرداند؛ بازیابی نسخه‌های قدیمی‌تر نیز با محاسبه سازگار برای ردیف‌های فاقد فیلدهای جدید انجام می‌شود.
+- اصلاح در commit `cb4638b199f1765c744ca2656163be894c30ee3b` روی شاخه `factorino-v2`.
+- وضعیت اعتبارسنجی: کد ثبت شده است؛ اجرای build کامل Android/Gradle و آزمون واقعی backup/restore هنوز تأیید نشده است. APK نسخه `0.2.0` ساخته‌شده یا قابل نصب اعلام نمی‌شود.
