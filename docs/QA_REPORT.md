@@ -6,6 +6,7 @@
 - Added additive SQLite schema v11 migration helper and wired it into the existing database helper.
 - Added migration columns for store/customer/product relations and row calculation snapshots.
 - Added indexes and supporting settings/media/sequence/audit/migration tables.
+- Corrected `store_settings` to use a surrogate row ID plus `UNIQUE(store_id, setting_key)`, allowing multiple settings per store.
 - Legacy tax data is intentionally retained for historical records.
 
 ## Required verification
