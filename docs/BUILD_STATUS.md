@@ -31,3 +31,9 @@
 2. Run migration tests against copies of schema-v10 databases with representative records.
 3. Verify that invoice/store/customer links and historical totals are preserved.
 4. Only then proceed to removing tax from the new invoice flow and correcting the invoice table layout.
+
+
+## Build failure investigation
+- GitHub Actions run 139 reached Java compilation and failed on an extra closing brace before `DatabaseV11Migration.apply(d)` in the SQLite upgrade method.
+- The misplaced brace was removed in commit `374275d530c70a1791fb8ef10f0f23bdb51e5ae9`.
+- A new successful build has not yet been observed; APK remains unverified.
